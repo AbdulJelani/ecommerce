@@ -40,7 +40,7 @@ export const Footer: React.FC = () => (
           ["Support", ["Contact Us", "FAQ", "Shipping", "Returns"]],
           ["Company", ["About", "Blog", "Careers", "Press"]],
         ].map(([heading, links]) => (
-          <div key={heading}>
+          <div key={heading as string}>
             <div
               style={{
                 fontSize: "11px",

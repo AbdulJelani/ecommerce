@@ -120,7 +120,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
           </div>
           {product.badge && (
             <div style={{ position: "absolute", top: "16px", left: "16px" }}>
-              <Badge color={BADGE_COLORS[product.badge]}>
+              <Badge color={BADGE_COLORS[product.badge as keyof typeof BADGE_COLORS]}>
                 {product.badge}
               </Badge>
             </div>
@@ -186,7 +186,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
           <Divider style={{ margin: "20px 0" }} />
 
           {/* Colors */}
-          {product.colors?.length > 0 && (
+          {product.colors && product.colors.length > 0 && (
             <div style={{ marginBottom: "20px" }}>
               <div
                 style={{
@@ -200,7 +200,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                 Color
               </div>
               <div style={{ display: "flex", gap: "8px" }}>
-                {product.colors.map((c) => (
+                {product.colors!.map((c) => (
                   <button
                     key={c}
                     onClick={() => setSelectedColor(c)}
@@ -226,7 +226,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
           )}
 
           {/* Sizes */}
-          {product.sizes?.length > 0 &&
+          {product.sizes && product.sizes.length > 0 &&
             product.sizes[0] !== "ONE SIZE" && (
               <div style={{ marginBottom: "24px" }}>
                 <div
@@ -247,7 +247,7 @@ export const ProductDetailPage: React.FC<ProductDetailPageProps> = ({
                     gap: "8px",
                   }}
                 >
-                  {product.sizes.map((s) => (
+                  {product.sizes!.map((s) => (
                     <button
                       key={s}
                       onClick={() => setSelectedSize(s)}

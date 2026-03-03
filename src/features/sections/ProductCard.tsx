@@ -92,7 +92,7 @@ export const ProductCard = memo(
               >
                 <div>
                   {product.badge && (
-                    <Badge color={BADGE_COLORS[product.badge]}>
+                    <Badge color={BADGE_COLORS[product.badge as keyof typeof BADGE_COLORS]}>
                       {product.badge}
                     </Badge>
                   )}
@@ -197,7 +197,7 @@ export const ProductCard = memo(
           }}
         >
           {product.badge && (
-            <Badge color={BADGE_COLORS[product.badge]}>{product.badge}</Badge>
+            <Badge color={BADGE_COLORS[product.badge as keyof typeof BADGE_COLORS]}>{product.badge}</Badge>
           )}
           {discount > 0 && <Badge color={T.danger}>-{discount}%</Badge>}
         </div>

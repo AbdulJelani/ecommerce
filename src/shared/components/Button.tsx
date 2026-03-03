@@ -3,7 +3,7 @@ import { T } from "../../shared/utils/constants";
 
 interface ButtonProps {
   children: React.ReactNode;
-  onClick?: () => void;
+  onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void;
   variant?: "primary" | "ghost" | "outline" | "danger";
   size?: "sm" | "md" | "lg";
   disabled?: boolean;

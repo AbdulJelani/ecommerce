@@ -48,21 +48,21 @@ export function useCart() {
   const cartTotal = state.cart.reduce((acc, i) => acc + i.price * i.quantity, 0);
 
   const addToCart = useCallback(
-    (product, selectedSize = null) => {
+    (product: any, selectedSize: string | null = null) => {
       dispatch({ type: "cart/add", payload: { ...product, selectedSize } });
     },
     [dispatch]
   );
 
   const removeFromCart = useCallback(
-    (id, selectedSize) => {
+    (id: string, selectedSize: string | null | undefined) => {
       dispatch({ type: "cart/remove", payload: { id, selectedSize } });
     },
     [dispatch]
   );
 
   const updateQty = useCallback(
-    (id, selectedSize, qty) => {
+    (id: string, selectedSize: string | null | undefined, qty: number) => {
       dispatch({
         type: "cart/updateQty",
         payload: { id, selectedSize, qty },
@@ -89,12 +89,12 @@ export function useWishlist() {
   const { state, dispatch } = store;
 
   const toggle = useCallback(
-    (id) => dispatch({ type: "wishlist/toggle", payload: id }),
+    (id: string) => dispatch({ type: "wishlist/toggle", payload: id }),
     [dispatch]
   );
 
   const isWishlisted = useCallback(
-    (id) => state.wishlist.includes(id),
+    (id: string) => state.wishlist.includes(id),
     [state.wishlist]
   );
 
