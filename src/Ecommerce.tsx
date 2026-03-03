@@ -1,5 +1,5 @@
 /**
- * LUXE E-COMMERCE APP
+ * AJ E-COMMERCE APP
  * ===================
  * Root component with Redux-pattern state management
  * Architecture: Feature-based with shared utilities, custom hooks, reusable components
@@ -34,7 +34,7 @@ export default function Ecommerce() {
    */
   useEffect(() => {
     try {
-      const saved = localStorage.getItem("luxe_store");
+      const saved = localStorage.getItem("aj_store");
       if (saved) {
         const { cart, wishlist } = JSON.parse(saved);
         // Restore cart items
@@ -62,7 +62,7 @@ export default function Ecommerce() {
   useEffect(() => {
     try {
       localStorage.setItem(
-        "luxe_store",
+        "aj_store",
         JSON.stringify({
           cart: state.cart,
           wishlist: state.wishlist,

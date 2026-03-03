@@ -29,7 +29,7 @@ export const Footer: React.FC = () => (
               marginBottom: "8px",
             }}
           >
-            LUXE
+            AJ
           </div>
           <p style={{ fontSize: "12px", color: T.textMuted, lineHeight: 1.7 }}>
             Curating premium products for the discerning customer since 2020.
@@ -84,7 +84,7 @@ export const Footer: React.FC = () => (
         }}
       >
         <div style={{ fontSize: "12px", color: T.textFaint }}>
-          © 2025 LUXE Commerce. All rights reserved.
+          © 2025 AJ Commerce. All rights reserved.
         </div>
         <div style={{ display: "flex", gap: "16px" }}>
           {["Privacy", "Terms", "Cookies"].map((l) => (

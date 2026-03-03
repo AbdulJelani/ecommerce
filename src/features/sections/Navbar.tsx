@@ -58,7 +58,7 @@ export const Navbar: React.FC = () => {
               lineHeight: 1,
             }}
           >
-            LUXE
+            AJ
           </div>
           <div
             style={{
